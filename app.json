@@ -8,13 +8,16 @@
     "scheme": "derli",
     "userInterfaceStyle": "light",
     "ios": {
-      "icon": "./assets/expo.icon",
+      "icon": "./assets/images/icon.png",
       "supportsTablet": false,
-      "bundleIdentifier": "com.damlanurkorkmaz.derli"
+      "bundleIdentifier": "com.damlanurkorkmaz.derli",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#F4F1EC",
+        "backgroundColor": "#2B2A28",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -33,7 +36,7 @@
         {
           "backgroundColor": "#F4F1EC",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 160
         }
       ],
       "expo-localization",
