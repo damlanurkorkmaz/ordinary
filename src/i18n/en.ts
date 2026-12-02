@@ -279,6 +279,16 @@ export const en: Dictionary = {
     evening: 'Evening',
     hint: 'Task reminders arrive at 09:00.',
   },
+  widget: {
+    eyebrow: 'DERLI',
+    score: 'home score',
+    left: '{n} jobs left',
+    allDone: 'All done for today',
+    headline: 'Home score {n}',
+    focus: 'NEEDS YOU MOST',
+    nothing: 'Nothing right now',
+    streak: '{n}-day streak',
+  },
   household: {
     title: 'Household',
     body: 'Sharing tasks with your household needs cloud sync. This feature is coming in the next release.',

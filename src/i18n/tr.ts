@@ -277,6 +277,16 @@ export const tr = {
     evening: 'Akşam',
     hint: 'Görevlerin kendi hatırlatmaları saat 09:00’da gelir.',
   },
+  widget: {
+    eyebrow: 'DERLİ',
+    score: 'ev skoru',
+    left: '{n} iş kaldı',
+    allDone: 'Bugünlük tamam',
+    headline: 'Ev skoru {n}',
+    focus: 'EN ÇOK BEKLEYEN',
+    nothing: 'Şimdilik bir şey yok',
+    streak: '{n} gün seri',
+  },
   household: {
     title: 'Ev halkı',
     body: 'Görevleri ev halkıyla paylaşmak için bulut senkronizasyonu gerekiyor. Bu özellik bir sonraki sürümde geliyor.',

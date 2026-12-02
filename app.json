@@ -46,6 +46,28 @@
         {
           "color": "#2B2A28"
         }
+      ],
+      [
+        "expo-widgets",
+        {
+          "groupIdentifier": "group.com.damlanurkorkmaz.derli",
+          "enableAndroid": false,
+          "widgets": [
+            {
+              "name": "HomeWidget",
+              "displayName": "Derli",
+              "description": "Ev skorun ve bug\u00fcn\u00fcn i\u015fleri",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium",
+                  "accessoryRectangular"
+                ]
+              },
+              "android": null
+            }
+          ]
+        }
       ]
     ],
     "experiments": {

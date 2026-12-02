@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 
 import { useReminderSync } from '@/notifications/useReminderSync';
 import { initPurchases } from '@/purchases';
+import { useWidgetSync } from '@/widgets/useWidgetSync';
 import { useHydrated } from '@/store/useAppStore';
 import { colors } from '@/theme';
 
@@ -35,6 +36,7 @@ export default function RootLayout() {
 
 function App() {
   useReminderSync();
+  useWidgetSync();
   useEffect(() => {
     initPurchases().catch(() => {});
   }, []);
