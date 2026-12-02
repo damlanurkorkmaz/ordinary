@@ -9,6 +9,7 @@ import { currentStreak, houseScore, petMood } from '@/domain/scoring';
 import { useNow } from '@/hooks/useNow';
 import { getLanguage, t } from '@/i18n';
 import { ensurePermission } from '@/notifications';
+import { purchasesEnabled } from '@/purchases';
 import { useAppStore } from '@/store/useAppStore';
 import { colors, fonts, radius } from '@/theme';
 
@@ -101,7 +102,7 @@ export default function Profile() {
         />
       </Card>
 
-      {__DEV__ ? (
+      {__DEV__ && !purchasesEnabled ? (
         <Card style={{ marginTop: 10 }}>
           <SettingRow label={t('profile.devPremium')} last right={<Switch value={s.premium} onChange={s.setPremium} label={t('profile.devPremium')} />} />
         </Card>

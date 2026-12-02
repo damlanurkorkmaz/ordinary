@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { useReminderSync } from '@/notifications/useReminderSync';
+import { initPurchases } from '@/purchases';
 import { useHydrated } from '@/store/useAppStore';
 import { colors } from '@/theme';
 
@@ -34,6 +35,9 @@ export default function RootLayout() {
 
 function App() {
   useReminderSync();
+  useEffect(() => {
+    initPurchases().catch(() => {});
+  }, []);
 
   return (
     <>
