@@ -37,7 +37,13 @@
         }
       ],
       "expo-localization",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#2B2A28"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

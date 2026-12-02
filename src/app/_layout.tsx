@@ -6,6 +6,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { useReminderSync } from '@/notifications/useReminderSync';
 import { useHydrated } from '@/store/useAppStore';
 import { colors } from '@/theme';
 
@@ -28,6 +29,11 @@ export default function RootLayout() {
   }, [ready]);
 
   if (!ready) return null;
+  return <App />;
+}
+
+function App() {
+  useReminderSync();
 
   return (
     <>
@@ -38,6 +44,7 @@ export default function RootLayout() {
         <Stack.Screen name="task/new" options={{ presentation: 'modal' }} />
         <Stack.Screen name="premium" options={{ presentation: 'modal' }} />
         <Stack.Screen name="quick" options={{ presentation: 'fullScreenModal' }} />
+        <Stack.Screen name="reminders" options={{ presentation: 'modal' }} />
       </Stack>
     </>
   );

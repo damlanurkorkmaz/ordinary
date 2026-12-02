@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { petArt } from '@/components/petArt';
@@ -8,6 +8,7 @@ import { Card, Illustration, Screen, Switch, Title } from '@/components/ui';
 import { currentStreak, houseScore, petMood } from '@/domain/scoring';
 import { useNow } from '@/hooks/useNow';
 import { getLanguage, t } from '@/i18n';
+import { ensurePermission } from '@/notifications';
 import { useAppStore } from '@/store/useAppStore';
 import { colors, fonts, radius } from '@/theme';
 
@@ -30,6 +31,19 @@ export default function Profile() {
   const s = useAppStore();
   const streak = currentStreak(s.completions, now);
   const mood = petMood(houseScore(s.rooms.map((r) => r.id), s.tasks, now));
+
+  const toggleNotifications = async (on: boolean) => {
+    if (!on) return s.setNotifications(false);
+    const perm = await ensurePermission();
+    if (perm === 'denied') {
+      Alert.alert(t('notifications.deniedTitle'), t('notifications.deniedBody'), [
+        { text: t('common.cancel'), style: 'cancel' },
+        { text: t('notifications.openSettings'), onPress: () => Linking.openSettings() },
+      ]);
+      return;
+    }
+    s.setNotifications(true);
+  };
 
   return (
     <Screen>
@@ -71,8 +85,8 @@ export default function Profile() {
 
       <Text style={styles.section}>{t('profile.settings')}</Text>
       <Card>
-        <SettingRow label={t('profile.notifications')} right={<Switch value={s.notifications} onChange={s.setNotifications} label={t('profile.notifications')} />} />
-        <SettingRow label={t('profile.reminders')} value={`${s.reminderTimes.morning} · ${s.reminderTimes.evening}`} />
+        <SettingRow label={t('profile.notifications')} right={<Switch value={s.notifications} onChange={toggleNotifications} label={t('profile.notifications')} />} />
+        <SettingRow label={t('profile.reminders')} value={`${s.reminderTimes.morning} · ${s.reminderTimes.evening}`} onPress={() => router.push('/reminders')} />
         <SettingRow label={t('profile.language')} value={getLanguage() === 'tr' ? 'Türkçe' : 'English'} />
         <SettingRow label={t('profile.household')} value={t('common.soon')} onPress={() => router.push('/household')} />
         <SettingRow
