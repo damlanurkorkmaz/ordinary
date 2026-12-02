@@ -37,6 +37,7 @@ export interface AppState {
   setPet: (pet: Pet | null) => void;
   setPremium: (premium: boolean) => void;
   setNotifications: (on: boolean) => void;
+  setReminderTimes: (times: { morning: string; evening: string }) => void;
   resetAll: () => void;
 }
 
@@ -127,6 +128,7 @@ export const useAppStore = create<AppState>()(
       setPet: (pet) => set({ pet }),
       setPremium: (premium) => set({ premium }),
       setNotifications: (notifications) => set({ notifications }),
+      setReminderTimes: (reminderTimes) => set({ reminderTimes }),
       resetAll: () => set({ ...initial }),
     }),
     {

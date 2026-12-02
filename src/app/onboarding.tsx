@@ -6,6 +6,7 @@ import { petArt } from '@/components/petArt';
 import { Body, Button, Illustration, Screen, tap, Title } from '@/components/ui';
 import type { PetKind } from '@/domain/types';
 import { t } from '@/i18n';
+import { ensurePermission } from '@/notifications';
 import { useAppStore } from '@/store/useAppStore';
 import { colors, fonts, radius } from '@/theme';
 
@@ -19,6 +20,8 @@ export default function Onboarding() {
   const finish = (skip = false) => {
     complete(skip || choice === 'none' ? null : { kind: choice, name: name.trim() || t('onboarding.defaultName') });
     router.replace('/');
+    // Ask once, right after the user has committed to the app.
+    ensurePermission().catch(() => {});
   };
 
   return (

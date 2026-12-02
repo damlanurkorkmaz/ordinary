@@ -64,9 +64,24 @@ node scripts/build-illustrations.mjs
 
 Sahne çizimleri 390 × 470'lik bir tuvalde; her eşyanın `*_messy.svg` ve `*_tidy.svg` katmanı var. Dokunma alanları `src/domain/scenes.ts` içinde aynı koordinatlarla tanımlı.
 
+## Mağaza öncesi özellikler
+
+- **Hatırlatmalar** (`src/notifications`, `src/domain/reminders.ts`): Sabah/akşam kişisel bildirim ve görev bazlı hatırlatmalar. Uygulama ön plana geldikçe içerik yenilenir. Saatler: Profil > Hatırlatma saatleri.
+- **Satın alma** (`src/purchases`): RevenueCat. `.env.example` dosyasını `.env.local` olarak kopyalayıp public SDK anahtarlarını gir. Dashboard'da `premium` adlı bir entitlement ve yıllık/aylık paketli bir *current offering* tanımla. Anahtar yoksa Profil'deki geliştirici anahtarı çalışır.
+- **Widget** (`src/widgets`): Küçük, orta ve kilit ekranı boyutları; App Group `group.com.damlanurkorkmaz.derli`.
+- **Mağaza varlıkları**: ikon `assets/images`, ekran görüntüleri `store/screenshots`, metinler `store/metadata.md`.
+
+### Development build
+
+Bildirim zamanlama, satın alma ve widget Expo Go'da tam çalışmaz; bir development build gerekir:
+
+```bash
+npx eas-cli@latest build --profile development --platform ios
+```
+
+İlk build'de EAS, App Group ve widget hedefi için gereken sertifikaları ve kimlikleri oluşturur.
+
 ## Henüz yapılmayanlar
 
-- **Satın alma:** Premium şimdilik yerel bir bayrak. Geliştirme sürümünde Profil > "Geliştirici: Premium aç/kapat" ile açılır. RevenueCat/StoreKit bağlanacak; fiyatlar `[YILLIK FİYAT]` / `[AYLIK FİYAT]` yer tutucusu.
-- **Bildirimler:** Ayar anahtarı var, `expo-notifications` ile zamanlama henüz yok.
+- **Gizlilik politikası:** `src/constants/links.ts` içindeki `PRIVACY_URL` boş; App Store incelemesinden önce yayınlanmış bir gizlilik politikası gerekiyor.
 - **Ev halkı:** Bulut senkronizasyonu gerektiriyor; ekran şimdilik "yakında" durumunda.
-- **Uygulama ikonu ve açılış ekranı:** Expo şablonundaki varsayılanlar duruyor.
