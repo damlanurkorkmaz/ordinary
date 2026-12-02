@@ -6,7 +6,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { isDoneToday, isSameDay, pointsFor } from '@/domain/scoring';
 import { seedRooms, seedTasks } from '@/domain/seed';
 import { canBuy, shopItems, type PurchaseResult } from '@/domain/shop';
-import type { BeforeAfter, Completion, Frequency, Pet, Room, Task } from '@/domain/types';
+import type { Completion, Frequency, Pet, Room, Task } from '@/domain/types';
 
 export interface NewTaskInput {
   title: string;
@@ -27,16 +27,12 @@ export interface AppState {
   premium: boolean;
   notifications: boolean;
   reminderTimes: { morning: string; evening: string };
-  beforeAfters: BeforeAfter[];
 
   completeOnboarding: (pet: Pet | null, now?: number) => void;
   toggleTask: (taskId: string, now?: number) => void;
   addTask: (input: NewTaskInput, now?: number) => string;
   removeTask: (taskId: string) => void;
   recordScene: (sceneId: string, minutes: number, points: number, now?: number) => void;
-  startBeforeAfter: (input: { title: string; taskId?: string; before: string }, now?: number) => string;
-  finishBeforeAfter: (id: string, after: string, now?: number) => void;
-  removeBeforeAfter: (id: string) => BeforeAfter | undefined;
   buy: (itemId: string) => PurchaseResult;
   setPet: (pet: Pet | null) => void;
   setPremium: (premium: boolean) => void;
@@ -56,7 +52,6 @@ const initial = {
   premium: false,
   notifications: true,
   reminderTimes: { morning: '08:00', evening: '21:00' },
-  beforeAfters: [] as BeforeAfter[],
 };
 
 let idCounter = 0;
@@ -121,27 +116,6 @@ export const useAppStore = create<AppState>()(
           points: get().points + points,
         }),
 
-      startBeforeAfter: ({ title, taskId, before }, now = Date.now()) => {
-        const id = newId('ba', now);
-        set({ beforeAfters: [{ id, title, taskId, before, startedAt: now }, ...get().beforeAfters] });
-        return id;
-      },
-
-      finishBeforeAfter: (id, after, now = Date.now()) => {
-        const item = get().beforeAfters.find((b) => b.id === id);
-        if (!item) return;
-        set({ beforeAfters: get().beforeAfters.map((b) => (b.id === id ? { ...b, after, finishedAt: now } : b)) });
-        // Taking the "after" photo means the job is done.
-        const task = item.taskId ? get().tasks.find((t) => t.id === item.taskId) : undefined;
-        if (task && !isDoneToday(task, now)) get().toggleTask(task.id, now);
-      },
-
-      removeBeforeAfter: (id) => {
-        const item = get().beforeAfters.find((b) => b.id === id);
-        set({ beforeAfters: get().beforeAfters.filter((b) => b.id !== id) });
-        return item;
-      },
-
       buy: (itemId) => {
         const item = shopItems.find((i) => i.id === itemId);
         if (!item) return 'insufficient';
@@ -161,7 +135,7 @@ export const useAppStore = create<AppState>()(
       name: 'derli-state-v1',
       version: 1,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ onboarded, pet, rooms, tasks, completions, points, owned, premium, notifications, reminderTimes, beforeAfters }) => ({
+      partialize: ({ onboarded, pet, rooms, tasks, completions, points, owned, premium, notifications, reminderTimes }) => ({
         onboarded,
         pet,
         rooms,
@@ -172,7 +146,6 @@ export const useAppStore = create<AppState>()(
         premium,
         notifications,
         reminderTimes,
-        beforeAfters,
       }),
     },
   ),

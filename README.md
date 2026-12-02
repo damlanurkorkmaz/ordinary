@@ -69,12 +69,11 @@ Sahne çizimleri 390 × 470'lik bir tuvalde; her eşyanın `*_messy.svg` ve `*_t
 - **Hatırlatmalar** (`src/notifications`, `src/domain/reminders.ts`): Sabah/akşam kişisel bildirim ve görev bazlı hatırlatmalar. Uygulama ön plana geldikçe içerik yenilenir. Saatler: Profil > Hatırlatma saatleri.
 - **Satın alma** (`src/purchases`): RevenueCat. `.env.example` dosyasını `.env.local` olarak kopyalayıp public SDK anahtarlarını gir. Dashboard'da `premium` adlı bir entitlement ve yıllık/aylık paketli bir *current offering* tanımla. Anahtar yoksa Profil'deki geliştirici anahtarı çalışır.
 - **Widget** (`src/widgets`): Küçük, orta ve kilit ekranı boyutları; App Group `group.com.damlanurkorkmaz.derli`.
-- **Önce/sonra** (`src/app/before-after`, `src/photos`): Kamera veya galeriden çekim, kaydırmalı karşılaştırma, paylaşılabilir görsel. "Sonra" fotoğrafı bağlı görevi tamamlar.
 - **Mağaza varlıkları**: ikon `assets/images`, ekran görüntüleri `store/screenshots`, metinler `store/metadata.md`.
 
 ### Development build
 
-Bildirim zamanlama, satın alma, widget ve kamera Expo Go'da tam çalışmaz; bir development build gerekir:
+Bildirim zamanlama, satın alma ve widget Expo Go'da tam çalışmaz; bir development build gerekir:
 
 ```bash
 npx eas-cli@latest build --profile development --platform ios
