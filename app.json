@@ -12,7 +12,8 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.damlanurkorkmaz.derli",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true
       }
     },
     "android": {
@@ -68,11 +69,23 @@
             }
           ]
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "\u00d6nce/sonra foto\u011fraflar\u0131n\u0131 \u00e7ekebilmen i\u00e7in kameraya eri\u015fim gerekiyor.",
+          "photosPermission": "\u00d6nce/sonra foto\u011fraflar\u0131n\u0131 galeriden se\u00e7ebilmen i\u00e7in foto\u011fraflar\u0131na eri\u015fim gerekiyor.",
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "locales": {
+      "tr": "./locales/tr.json",
+      "en": "./locales/en.json"
     }
   }
 }

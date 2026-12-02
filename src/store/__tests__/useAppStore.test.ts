@@ -71,4 +71,21 @@ describe('app store', () => {
     useAppStore.getState().setPremium(true);
     expect(useAppStore.getState().buy('shelf')).toBe('ok');
   });
+
+  it('tracks before/after photos and completes the linked task with the after shot', () => {
+    useAppStore.getState().completeOnboarding(null, NOW);
+    const taskId = 'seed-booksByColor';
+    const id = useAppStore.getState().startBeforeAfter({ title: 'Kitaplar', taskId, before: 'a.jpg' }, NOW);
+    expect(useAppStore.getState().beforeAfters[0]).toMatchObject({ id, before: 'a.jpg', taskId });
+    expect(useAppStore.getState().tasks.find((t) => t.id === taskId)?.lastDoneAt).toBeUndefined();
+
+    useAppStore.getState().finishBeforeAfter(id, 'b.jpg', NOW + 1000);
+    const s = useAppStore.getState();
+    expect(s.beforeAfters[0]).toMatchObject({ after: 'b.jpg', finishedAt: NOW + 1000 });
+    expect(s.tasks.find((t) => t.id === taskId)?.lastDoneAt).toBe(NOW + 1000);
+
+    const removed = useAppStore.getState().removeBeforeAfter(id);
+    expect(removed?.before).toBe('a.jpg');
+    expect(useAppStore.getState().beforeAfters).toHaveLength(0);
+  });
 });

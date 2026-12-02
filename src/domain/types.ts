@@ -40,6 +40,17 @@ export interface Completion {
   prevDoneAt?: number;
 }
 
+/** A before/after photo pair. Photos are stored as file names inside the app's document folder. */
+export interface BeforeAfter {
+  id: string;
+  taskId?: string;
+  title: string;
+  before: string;
+  after?: string;
+  startedAt: number;
+  finishedAt?: number;
+}
+
 export type PetKind = 'cat' | 'dog' | 'rabbit' | 'hamster';
 
 export interface Pet {

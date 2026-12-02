@@ -1,0 +1,5 @@
+{
+  "CFBundleDisplayName": "Derli",
+  "NSCameraUsageDescription": "Önce/sonra fotoğraflarını çekebilmen için kameraya erişim gerekiyor.",
+  "NSPhotoLibraryUsageDescription": "Önce/sonra fotoğraflarını galeriden seçebilmen için fotoğraflarına erişim gerekiyor."
+}
